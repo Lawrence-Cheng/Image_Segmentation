@@ -1,4 +1,6 @@
 import numpy as np
+import matplotlib.pyplot as plt
+from common import save_figure
 
 
 # ----- 1) Build the vectors: 1, n, n^2, n^3, n^4 sampled on n=0..10 -----
@@ -33,3 +35,15 @@ print("Gram matrix Q^T Q (should be I):\n", np.round(G, 6))
 np.set_printoptions(precision=6, suppress=True, linewidth=120)
 for j in range(Q.shape[1]):
     print(f"\nq{j}(n) samples (n=0..10):\n{Q[:, j]}")
+
+# Plot the five orthonormal vectors
+plt.figure(figsize=(9, 4.5))
+for j in range(Q.shape[1]):
+    plt.plot(n, Q[:, j], marker="o", label=f"q{j} (degree {j})")
+plt.axhline(0, color="gray", lw=0.8)
+plt.title("Orthonormal polynomial vectors from modified Gram-Schmidt")
+plt.xlabel("n")
+plt.legend(ncol=5, fontsize=8, loc="upper center")
+plt.grid(True)
+plt.tight_layout()
+save_figure("gram_schmidt.png")

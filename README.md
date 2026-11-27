@@ -1,6 +1,6 @@
 # Image Segmentation
 
-A multi-stage superpixel-merging pipeline for image segmentation, three classical segmentation baselines, and a set of image processing fundamentals, all implemented in Python.
+A multi-stage superpixel-merging pipeline for image segmentation, three classical segmentation baselines, and 15 image and signal processing fundamentals, all implemented in Python.
 
 This is my undergraduate research project at the Digital Image and Signal Processing Laboratory, National Taiwan University, advised by Prof. Jian-Jiun Ding.
 
@@ -105,16 +105,44 @@ Three classical methods, implemented from scratch for comparison.
 
 ## Fundamentals
 
-Short implementations of basic image processing operations, in `fundamentals/`.
+Short implementations of basic image and signal processing operations, in `fundamentals/`. Each script runs on its own and saves its figure to `results/fundamentals/`.
+
+### Edges, corners, and filtering
 
 | Script | Content |
 |---|---|
 | `edge_detection.py` | Sobel filters in four directions and a Laplacian filter |
 | `harris_corner_detection.py` | Harris corner detector with a Gaussian window and non-maximum suppression |
+| `edge_filter_1d.py` | 1D edge detection with an odd, exponentially decaying filter, at two filter widths and two noise levels |
+| `smoothing_filter_1d.py` | 1D smoothing with an exponentially decaying filter, at two filter widths and two noise levels |
+| `bilateral_filter_1d.py` | 1D bilateral filter that removes noise and keeps a step edge sharp |
+| `matched_filter.py` | Normalized matched filter that detects a ramp pattern among ramp, inverse ramp, sine, and step signals |
+
+The filter in `edge_filter_1d.py` is the step-edge filter that the segmentation pipeline applies along rows and columns in stages 2 and 3.
+
+### Frequency domain
+
+| Script | Content |
+|---|---|
 | `fourier_image_fusion.py` | Combines the low frequencies of one image with the high frequencies of another in the Fourier domain |
 | `wiener_deblurring.py` | Restores a blurred, noisy image with a frequency-domain Wiener equalizer at two noise levels |
-| `image_quality_metrics.py` | PSNR, NRMSE, and SSIM between an image and a distorted copy |
+
+### Geometry, intensity, and morphology
+
+| Script | Content |
+|---|---|
+| `affine_transform.py` | Rotation and shear by inverse mapping with bilinear interpolation |
 | `bilinear_interpolation.py` | Image resizing by bilinear interpolation |
+| `gamma_correction.py` | Lightening and darkening by a power law on the Y channel in YCbCr, with color kept unchanged |
+| `morphology.py` | Erosion, dilation, opening, and closing with a 3×3 structuring element |
+
+### Metrics and linear algebra
+
+| Script | Content |
+|---|---|
+| `image_quality_metrics.py` | PSNR, NRMSE, and SSIM between an image and a distorted copy |
+| `pca_svd.py` | Principal component analysis and a rank-1 approximation through the singular value decomposition |
+| `gram_schmidt.py` | Modified Gram-Schmidt orthonormalization of the polynomials 1, n, ..., n⁴ on a discrete grid |
 
 **Fourier image fusion**
 
@@ -123,6 +151,14 @@ Short implementations of basic image processing operations, in `fundamentals/`.
 **Harris corner detection**
 
 ![Harris corner detection](results/fundamentals/harris_corner_detection.png)
+
+**Affine transform**
+
+![Rotation by 30 degrees and shear of the camera image](results/fundamentals/affine_transform.png)
+
+**1D bilateral filter**
+
+![A noisy step signal, the bilateral filter output, and the clean step](results/fundamentals/bilateral_filter_1d.png)
 
 ## Run
 
